@@ -9,7 +9,7 @@
 // empty one is left and the ticket fails.
 
 static constexpr const char* s_szMatchmakingAttribute = "plasma_mm";
-static constexpr const char* s_szBucketDefault = "plasma";
+static constexpr const char* s_szMatchmakingBucketDefault = "plasma";
 static const plTime s_SearchInterval = plTime::MakeFromSeconds(5.0);
 
 plPlatformOperationPtr plEosPlatformBackend::Start(const plPlatformMatchmakingRequest& request)
@@ -184,7 +184,7 @@ void plEosPlatformBackend::MatchmakingSearch()
     return;
   }
 
-  const plString sBucket = GetSetting("LobbyBucket", s_szBucketDefault);
+  const plString sBucket = GetSetting("LobbyBucket", s_szMatchmakingBucketDefault);
 
   auto SetParameter = [&](const EOS_Lobby_AttributeData& data, EOS_EComparisonOp op) {
     EOS_LobbySearch_SetParameterOptions paramOptions = {};
@@ -351,7 +351,7 @@ void EOS_CALL plEosPlatformBackend::OnMatchmakingJoin(const EOS_Lobby_JoinLobbyC
 
 void plEosPlatformBackend::MatchmakingCreate()
 {
-  const plString sBucket = GetSetting("LobbyBucket", s_szBucketDefault);
+  const plString sBucket = GetSetting("LobbyBucket", s_szMatchmakingBucketDefault);
   const bool bVoice = GetSettingBool("LobbyVoice", true) && m_hRTC != nullptr;
 
   EOS_Lobby_LocalRTCOptions rtcOptions;
